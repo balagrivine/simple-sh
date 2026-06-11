@@ -1,12 +1,21 @@
 # Simple Shell
 As the name suggests, this is a simple shell implementation in C.
 
-It supports basic shell commands such as `ls`, `cd`, `pwd`, and `exit` and many more. Shell builtins are not supported because I haven't found a way to implement them.
+![Simple Shell Screenshot](artifacts/simplesh.png)
 
-Support for pipes isn't supported yet, but will be added in the future.
+
+It supports basic shell commands such as `ls`, `cat`, `echo` and many more. Few shell builtins like `cd`, `export`, `source` are supported.
+
+
+![Builtin source command](artifacts/builtin.png)
+
+
+Shell redirects via `>` and `>>` are also supported. Though currently you can only redirect a command's output to another file, unlike in fully fledged shell where you can redirect stderr to stdout and vice versa.
+
+Support for pipes is implemented, and you can have pipes of any length.
 
 ## Motivation
-While reading **Operating Systems: Three Easy Pieces**, I decided to implement a simple shell in C to better understand how process creation and execution work. A shell is a good practice project because it forces you to interact with the *fork* and *exec* system calls which are the fundamentals building blocks of process creation and execution.
+While reading **Operating Systems: Three Easy Pieces**, I decided to implement a simple shell in C to better understand how process creation and execution work. A shell is a good practice project because it forces you to interact with the *fork* and *exevc* system calls which are the fundamentals building blocks of process creation and execution.
 
 ## Build
 ### MacOS
@@ -17,8 +26,6 @@ brew install readline
 
 #### Compile & run
 ```shell
-gcc main.c -o shell \
-    -I/opt/homebrew/opt/readline/include \
-    -L/opt/homebrew/opt/readline/lib \
-    -lreadline && ./shell
+make
+./shell
 ```
